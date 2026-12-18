@@ -10,13 +10,13 @@ abstract: >-
   Preserving the Algebra of Data Sketches under Quantization".
 version: 1.0.0
 license: MIT
-repository-code: "https://github.com/Shozye/KDD2027-LogExpSketch"
-url: "https://github.com/Shozye/KDD2027-LogExpSketch"
-# date-released: YYYY-MM-DD   # add with the camera-ready release tag
+repository-code: "https://github.com/kubal/KDD2027-LogExpSketch"
+url: "https://github.com/kubal/KDD2027-LogExpSketch"
 authors:
-  - family-names: Pelechaty
+  - family-names: Pełechaty
     given-names: Mateusz
     email: mateusz.pelechaty@gmail.com
+    affiliation: Wrocław University of Science and Technology
   - family-names: Lemiesz
     given-names: Jakub
     email: jakub.lemiesz@pwr.edu.pl
@@ -30,18 +30,21 @@ preferred-citation:
   type: conference-paper
   title: "LogExpSketch: Preserving the Algebra of Data Sketches under Quantization"
   authors:
-    - family-names: Pelechaty
+    - family-names: Pełechaty
       given-names: Mateusz
+      affiliation: Wrocław University of Science and Technology
     - family-names: Lemiesz
       given-names: Jakub
       affiliation: Wrocław University of Science and Technology
   year: 2027
   conference:
-    name: "KDD '27"
-  # Fill in once the proceedings data exist (keep README "How to cite" in sync):
-  # collection-title: "Proceedings of the ... ACM SIGKDD Conference on Knowledge Discovery and Data Mining"
-  # publisher:
-  #   name: ACM
-  # doi: 10.1145/XXXXXXX.XXXXXXX
-  # start: 1
-  # end: 12
+    name: "33rd ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD '27)"
+    city: San Jose
+    region: CA
+    country: US
+    date-start: "2027-08-01"
+    date-end: "2027-08-05"
+  collection-title: "Proceedings of the 33rd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.1 (KDD '27)"
+  publisher:
+    name: ACM
+  doi: "10.1145/3862868.3871204"

@@ -9,7 +9,7 @@ description = "LogExpSketch and baseline sketches for weighted cardinality estim
 readme = "README.md"
 license = {text = "MIT"}
 authors = [
-  {name = "Mateusz Pelechaty", email = "mateusz.pelechaty@gmail.com"},
+  {name = "Mateusz Pełechaty", email = "mateusz.pelechaty@gmail.com"},
   {name = "Jakub Lemiesz", email = "jakub.lemiesz@pwr.edu.pl"},
 ]
 requires-python = ">=3.12"
@@ -20,17 +20,15 @@ classifiers = [
   "Topic :: Scientific/Engineering :: Mathematics",
   "Typing :: Typed",
 ]
-dependencies = []
+dependencies = ["numpy>=1.26,<3"]
 
 [project.urls]
-Homepage = "https://github.com/Shozye/KDD2027-LogExpSketch"
-Repository = "https://github.com/Shozye/KDD2027-LogExpSketch"
-Issues = "https://github.com/Shozye/KDD2027-LogExpSketch/issues"
-# Paper = "<add DOI / ACM DL link once available>"
+Homepage = "https://github.com/kubal/KDD2027-LogExpSketch"
+Repository = "https://github.com/kubal/KDD2027-LogExpSketch"
+Paper = "https://doi.org/10.1145/3862868.3871204"
 
 [project.optional-dependencies]
-# Everything the experiment and figure scripts need.
-experiments = ["numpy>=1.26,<3", "matplotlib>=3.8,<4"]
+experiments = ["matplotlib>=3.8,<4"]
 
 [tool.scikit-build]
 cmake.version = ">=3.18"

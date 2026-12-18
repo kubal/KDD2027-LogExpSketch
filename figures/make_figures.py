@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-"""Regenerate the paper's main-body figures with unified LogExpSketch labels.
+"""Generate Figures 1 and 3 and the additional memory and throughput plots.
 
-Outputs column-width PDFs (3.35 x ~2.1 in) sized for the ACM two-column
-format, with the Okabe-Ito colorblind-safe palette and a FIXED color->entity
-mapping shared by all figures. Identity is never color-alone: every series
-also has a unique marker and line style.
+Run 'make figures' at the repository root to reproduce all three paper
+figures, including the register histograms from make_appendix_figures.py.
 
 Usage:
   python figures/make_figures.py [--out figures/out] [--only fisher,...]
@@ -121,24 +119,24 @@ def fig_fisher(out: str) -> None:
 
     lams = np.logspace(0, 12, 25)
     for kk, col in zip([1.3, 1.7, 2.0, 2.4], BLUES):
-        rho = [fisher_ratio(kk, la) for la in lams]
-        ax1.plot(np.log10(lams), rho, color=col, marker="o", ms=2.2,
+        tau = [fisher_ratio(kk, la) for la in lams]
+        ax1.plot(np.log10(lams), tau, color=col, marker="o", ms=2.2,
                  label=f"$k={kk}$")
     ax1.set_xlabel(r"$\log_{10}\Lambda$")
-    ax1.set_ylabel(r"$\rho(k,\Lambda)$")
+    ax1.set_ylabel(r"$\tau(k,\Lambda)$")
     ax1.set_ylim(1.0, 1.23)
     ax1.legend(ncols=2, columnspacing=0.8, handlelength=1.4)
     ax1.set_title(r"(a) Stream scale", loc="left", pad=5)
 
     ks = np.linspace(1.05, 3.0, 60)
-    # Lambda=100 keeps even k=1.05 inside the b=8 window; rho is Lambda-free
-    rho_k = [fisher_ratio(kk, 100.0) for kk in ks]
-    ax2.plot(ks, rho_k, color=C["les_full"], lw=1.5, label=r"$\rho(k)$")
+    # Fix Lambda at 100 to stay inside the 8-bit window even at k = 1.05.
+    tau_k = [fisher_ratio(kk, 100.0) for kk in ks]
+    ax2.plot(ks, tau_k, color=C["les_full"], lw=1.5, label=r"$\tau(k)$")
     ax2.plot(ks, 1 + np.log(ks) ** 2 / 6, color=C["theory"], ls="--", lw=0.9,
              label=r"$1 + \ln^2\! k/6$")
     ax2.plot([2.0], [fisher_ratio(2.0, 100.0)], marker="o", ms=4,
              color=C["qsketch"], zorder=5)
-    ax2.annotate(r"$\rho(2)\!\approx\!1.075$", xy=(2.0, fisher_ratio(2.0, 100.0)),
+    ax2.annotate(r"$\tau(2)\!\approx\!1.075$", xy=(2.0, fisher_ratio(2.0, 100.0)),
                  xytext=(2.02, 1.02), fontsize=6.5)
     ax2.set_xlabel(r"grid ratio $k$")
     ax2.legend(handlelength=1.4)
@@ -214,7 +212,7 @@ def fig_shifted(out: str, trials: int = 400, m: int = 200) -> None:
     plt.close(fig)
 
 
-# ── Fig. 7: accuracy per byte ────────────────────────────────────────────────
+# ── Additional plot: accuracy per byte ──────────────────────────────────────
 
 # Same labels, grids and estimators as the main-text table
 # (benchmark/budget_table.py), so the figure and the table can be read
@@ -280,7 +278,7 @@ def fig_memory(out: str, trials: int = 600, n: int = 5000) -> None:
     plt.close(fig)
 
 
-# ── Fig. 8: update throughput ────────────────────────────────────────────────
+# ── Additional plot: update throughput ──────────────────────────────────────
 
 def fig_throughput(out: str, n_per_m: int = 100) -> None:
     # Per-element cost at a FIXED n/m ratio: a constant n would conflate the

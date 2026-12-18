@@ -2,7 +2,7 @@ VENV = .venv
 PY = $(VENV)/bin/python
 PIP = $(VENV)/bin/pip
 
-.PHONY: install test bench figures figures-appendix clean
+.PHONY: install test bench figures figures-extra figures-appendix clean
 
 $(VENV):
 	python3 -m venv $(VENV)
@@ -11,8 +11,8 @@ $(VENV):
 # cmake/ninja come from PyPI wheels so no system install is needed;
 # the PATH prefix makes pip's build use them.
 install: $(VENV)
-	$(PIP) install cmake ninja numpy matplotlib
-	PATH="$(CURDIR)/$(VENV)/bin:$$PATH" $(PIP) install -e .
+	$(PIP) install cmake ninja
+	PATH="$(CURDIR)/$(VENV)/bin:$$PATH" $(PIP) install -e ".[experiments]"
 
 # Regression test: RSE of every gated configuration must stay within
 # 1.5x of its theoretical value (non-zero exit code on failure).
@@ -26,18 +26,23 @@ test:
 	$(PY) benchmark/multiway_scaling.py --p-min 4 --p-max 6 --rho 0.10 \
 	  --trials 100 --cost-p-max 0 --check --tag=-gate
 
-# Full memory-budget comparison across budgets (Figure 8 of the paper).
+# Additional comparison across memory budgets.
 bench:
 	$(PY) benchmark/compare_memory_budget.py --trials 200
 
-# Paper figures (main body and appendix). Output goes to figures/out
-# by default; use OUT=path to override.
+# Camera-ready Figures 1, 2 and 3. Override OUT to change the destination.
 OUT ?= figures/out
 figures:
-	cd figures && $(abspath $(PY)) make_figures.py --out $(abspath $(OUT))
+	$(PY) figures/make_figures.py --only fisher,shifted --out "$(OUT)"
+	$(PY) figures/make_appendix_figures.py --only shift_hist --out "$(OUT)"
 
+figures-extra:
+	$(PY) figures/make_figures.py --only memory,throughput --out "$(OUT)"
+	$(PY) figures/make_appendix_figures.py --only scale_sweep,qsketch_hist,delta_check --out "$(OUT)"
+
+# Keep the original target for users of the earlier experiment suite.
 figures-appendix:
-	cd figures && $(abspath $(PY)) make_appendix_figures.py --out $(abspath $(OUT))
+	$(PY) figures/make_appendix_figures.py --out "$(OUT)"
 
 clean:
 	rm -rf $(VENV) build dist *.egg-info
